@@ -1,0 +1,113 @@
+[
+	{
+		"slug": "waw",
+		"name": "waw API",
+		"icon": "code",
+		"kind": "waw",
+		"tagline": "A Node.js API on waw, Express and MongoDB",
+		"status": "released",
+		"repo": "waw-default",
+		"description": "The starter for back-end APIs on waw. It is a waw project with core and sem from npm and five ready local modules: user, form, cloudflare, telegram and translate. Create it with waw new or clone it, set config.json and run waw.",
+		"agentTypes": [
+			"A back end for websites and admin panels",
+			"One API that serves many sites",
+			"CRUD APIs with sign-in, files and Telegram alerts"
+		],
+		"examples": [
+			"it.webart.work"
+		],
+		"packages": [
+			"waw",
+			"waw-core",
+			"waw-sem",
+			"waw-user"
+		],
+		"optional": [
+			"waw-form",
+			"waw-cloudflare",
+			"waw-telegram",
+			"waw-translate"
+		],
+		"features": [
+			"Express, MongoDB, sessions and Socket.IO from waw-sem",
+			"CRUD routes from module.json",
+			"Sign-in, roles and JWT from the user module",
+			"File, form, Telegram and translation modules that switch themselves off until configured",
+			"An AGENTS.md for AI coding agents"
+		],
+		"contents": [
+			{
+				"path": "config.json",
+				"text": "name, port, mongo and the global modules core and sem from npm"
+			},
+			{
+				"path": "server/user/",
+				"text": "sign-in, roles and user CRUD"
+			},
+			{
+				"path": "server/form/",
+				"text": "form and form-component CRUD"
+			},
+			{
+				"path": "server/cloudflare/",
+				"text": "Cloudflare R2 uploads and its CLI"
+			},
+			{
+				"path": "server/telegram/",
+				"text": "the Telegram contact route"
+			},
+			{
+				"path": "server/translate/",
+				"text": "translation collections"
+			},
+			{
+				"path": "app.js, package.json",
+				"text": "require('waw') and the pinned waw package"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for AI agents: runtime, module conventions and security rules"
+			},
+			{
+				"path": "README.md",
+				"text": "a short start for people"
+			}
+		],
+		"generated": [
+			"<project>-api"
+		],
+		"setup": [
+			"Install Node.js 24 and the waw command: npm i -g @wawjs/cli.",
+			"Create the project with waw new <project>-api 1, or clone WebArtWork/waw-default, then start your own git repository.",
+			"Set name, port and mongo in config.json; put secrets such as tokens and keys in server.json and never commit it.",
+			"Start MongoDB (127.0.0.1:27017 by default).",
+			"Run waw and check that GET /status returns true.",
+			"Add modules with waw add <name>, and run production with waw start."
+		]
+	},
+	{
+		"slug": "nest",
+		"name": "NestJS API",
+		"icon": "git-branch",
+		"kind": "nest",
+		"tagline": "A TypeScript API on NestJS",
+		"status": "planned",
+		"repo": "nest-default",
+		"description": "A planned starter for teams that want NestJS and TypeScript instead of waw. Work has not started: there is no repository yet, and its stack and contents are not decided.",
+		"agentTypes": [
+			"APIs written in TypeScript",
+			"Teams that already use NestJS"
+		],
+		"examples": [],
+		"packages": [],
+		"optional": [],
+		"features": [],
+		"contents": [],
+		"generated": [
+			"<project>-api"
+		],
+		"setup": [
+			"Not available yet: the nest-default repository does not exist."
+		]
+	}
+]

@@ -1,0 +1,399 @@
+{
+	"overview": {
+		"title": "Documentation",
+		"lead": "How the framework fits together, and how to build a back-end API on it.",
+		"sections": [
+			{
+				"title": "Where to start",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "This is the **IT Kamianets API Framework**, also called **API ITKP**. Both names mean the same thing. It is a sister project of the [IT Kamianets AI Framework](https://ai.itkamianets.com) and the [IT Kamianets 3D Engine](https://3d.itkamianets.com) and follows the same structure: small packages that work together, constructors to start from, and products built on top. Any team or GitHub organization can use it."
+					},
+					{
+						"type": "links",
+						"items": [
+							{
+								"label": "Build an API",
+								"path": "/docs/build-an-api",
+								"text": "clone a constructor, configure the project, and add modules with collections and routes."
+							},
+							{
+								"label": "Installation",
+								"path": "/docs/installation",
+								"text": "Node.js, the waw CLI, MongoDB, and how framework modules are installed."
+							},
+							{
+								"label": "Architecture",
+								"path": "/docs/architecture",
+								"text": "the layers, how waw starts a project, and what the server engine adds."
+							},
+							{
+								"label": "Security",
+								"path": "/docs/security",
+								"text": "secrets, roles, sessions and the rules every module follows."
+							},
+							{
+								"label": "Examples",
+								"path": "/docs/examples",
+								"text": "a collection, CRUD routes with rules, and a custom route."
+							},
+							{
+								"label": "Packages",
+								"path": "/packages",
+								"text": "one page per package, with what it does and its roadmap."
+							},
+							{
+								"label": "Constructors",
+								"path": "/constructors",
+								"text": "starter repositories, one per API stack."
+							},
+							{
+								"label": "APIs",
+								"path": "/apis",
+								"text": "the APIs built on the framework and the clients that call them."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"text": "Every package in one file, for quick reading or for an AI agent choosing packages: [packages.md](https://api.itkamianets.com/packages.md)."
+					}
+				]
+			},
+			{
+				"title": "What is in the framework",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Runtime**: `waw`, a small Node.js module loader. It reads the project's config, finds its modules and starts them in order.",
+							"**Core**: `waw-core`, the CLI and a few runtime helpers, and `waw-sem`, the server engine with Express, MongoDB, sessions, Socket.IO and generated CRUD routes.",
+							"**Modules**: ready features such as users and sign-in, forms, translations, file storage on Cloudflare R2 and Telegram bots.",
+							"**Constructors**: starter repositories. The waw API constructor is used in production; a NestJS constructor is planned."
+						]
+					},
+					{
+						"type": "packages"
+					}
+				]
+			},
+			{
+				"title": "Status",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "waw and its modules run production APIs today, such as it.webart.work. This site describes them as they are; packages still being written are marked in progress, and the NestJS constructor is planned. NestJS and other stacks will join as constructors, so an API built on any of them follows the same conventions."
+					}
+				]
+			},
+			{
+				"title": "Platform and source",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Node.js 24 LTS, Express and MongoDB through Mongoose.",
+							"Source code in the [WebArtWork](https://github.com/WebArtWork) GitHub organization, one repository per package, under the MIT license.",
+							"This site's own repository is in the [IT-Kamianets](https://github.com/IT-Kamianets) organization."
+						]
+					}
+				]
+			}
+		]
+	},
+	"start": {
+		"title": "Build an API",
+		"lead": "From a starter repository to a running API with your own modules.",
+		"sections": [
+			{
+				"title": "1. Pick a constructor",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "A constructor is a starter repository for one API stack. Start a waw API from `waw-default`. The NestJS constructor is planned."
+					}
+				]
+			},
+			{
+				"title": "2. Clone it under your API's name",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "git clone https://github.com/WebArtWork/waw-default my-api\ncd my-api\nrm -rf .git && git init\nnpm i -g @wawjs/cli"
+					}
+				]
+			},
+			{
+				"title": "3. Configure the project",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "`config.json` holds the project's name, port, MongoDB connection and the framework modules it uses. Values in `server.json` override it; keep secrets there and never commit that file."
+					},
+					{
+						"type": "code",
+						"code": "{\n\t\"name\": \"My API\",\n\t\"port\": 8080,\n\t\"mongo\": { \"host\": \"127.0.0.1\", \"port\": 27017, \"db\": \"my-api\" }\n}"
+					}
+				]
+			},
+			{
+				"title": "4. Add modules",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Every feature is a module under `server/<name>`. Add one with the CLI, then start the API:"
+					},
+					{
+						"type": "code",
+						"code": "waw add product\nwaw"
+					},
+					{
+						"type": "p",
+						"text": "The API answers `GET /status` on port 8080 by default."
+					}
+				]
+			},
+			{
+				"title": "5. Write collections and routes",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"`module.json`: the module's name, its CRUD collections and their rules, its npm dependencies and its order among modules.",
+							"`*.collection.js`: Mongoose models. They load before any routes.",
+							"`api.js` or `*.api.js`: Express routes, and `waw.crud.config(...)` to adjust the generated CRUD routes."
+						]
+					},
+					{
+						"type": "p",
+						"text": "See [Examples](/docs/examples) for each file."
+					}
+				]
+			},
+			{
+				"title": "6. Change a framework module through a pull request",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "When a module that more than one API needs is missing a feature, change it in its own repository: work on a branch, open a pull request, and update your API after the merge. Keep business logic that belongs to one API in that API's own modules."
+					}
+				]
+			}
+		]
+	},
+	"installation": {
+		"title": "Installation",
+		"lead": "What the server needs, and how framework packages are installed.",
+		"sections": [
+			{
+				"title": "Requirements",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Node.js 24 LTS** and npm.",
+							"**MongoDB**, by default on `127.0.0.1:27017`, unless the project's config points elsewhere.",
+							"**The waw CLI**, installed globally."
+						]
+					}
+				]
+			},
+			{
+				"title": "Install the CLI",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "npm i -g @wawjs/cli\nwaw version"
+					}
+				]
+			},
+			{
+				"title": "Framework modules",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "A project lists the framework modules it uses under `modules` in `config.json`. When the project starts, waw installs each one into its own folder and keeps the module's npm dependencies inside that folder, so two modules never fight over versions."
+					}
+				]
+			},
+			{
+				"title": "All packages",
+				"blocks": [
+					{
+						"type": "packages"
+					}
+				]
+			}
+		]
+	},
+	"architecture": {
+		"title": "Architecture",
+		"lead": "How a waw API is built, from the runtime to your modules.",
+		"sections": [
+			{
+				"title": "Layers",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "runtime        waw                  loads config and modules\ncore           waw-core, waw-sem    the CLI and the server engine\nmodules        waw-<feature>        users, forms, translations, files, Telegram\nconstructors   waw-default, ...     starter repositories, one per stack\nyour API       server/<module>      your own modules, config and data"
+					},
+					{
+						"type": "p",
+						"text": "Each layer uses only the layers above it. A module that more than one API could use belongs in the framework; logic for one API stays in that API."
+					}
+				]
+			},
+			{
+				"title": "How waw starts a project",
+				"blocks": [
+					{
+						"type": "ol",
+						"items": [
+							"Merges the config: waw's own defaults first, then the project's `config.json`, then the project's `server.json`. Later values win.",
+							"Finds the project's local modules in `server/`, and the framework modules listed in `config.json`.",
+							"Orders the modules by the `before` and `after` rules in each `module.json`.",
+							"Runs each module's `index.js` in that order with one shared `waw` object, which modules extend for the ones after them."
+						]
+					}
+				]
+			},
+			{
+				"title": "Inside waw-sem",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Starts Express and an HTTP server on the configured port, 8080 by default, with `GET /status`.",
+							"Connects MongoDB through Mongoose when the config has `mongo`, and keeps sessions in it.",
+							"Rotates session secrets every week and keeps the last few, so signed-in users stay signed in.",
+							"Starts Socket.IO and forwards the default create, update, unique and delete events.",
+							"Loads every `*.collection.js` first, then every `api.js`, then generates the CRUD routes."
+						]
+					}
+				]
+			},
+			{
+				"title": "Generated CRUD",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "A module that declares `crud` in its `module.json` gets these routes for each collection:"
+					},
+					{
+						"type": "code",
+						"code": "/api/<name>/create\n/api/<name>/get\n/api/<name>/fetch\n/api/<name>/update\n/api/<name>/unique\n/api/<name>/delete"
+					},
+					{
+						"type": "p",
+						"text": "`waw.crud.config(name, config)` in a module's `api.js` sets, per action, who may call it (`ensure`), which documents it touches (`query`) and how results are shaped (`select`, `sort`, `skip`, `limit`, `populate`)."
+					}
+				]
+			},
+			{
+				"title": "Dependency graph",
+				"blocks": [
+					{
+						"type": "graph"
+					}
+				]
+			}
+		]
+	},
+	"security": {
+		"title": "Security",
+		"lead": "The rules every waw API and module follows.",
+		"sections": [
+			{
+				"title": "Principles",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Secrets live in `server.json`**, which is never committed. Keys, tokens, signing keys and connection strings never go into `config.json`, the code or the logs.",
+							"**Every route says who may call it.** Custom routes use `waw.ensure` for signed-in users or `waw.role('admin')` for a role; generated CRUD routes take an `ensure` rule per action, and public reads say so explicitly with `waw.next`.",
+							"**Queries are scoped on the server.** A CRUD `query` decides which documents a request can reach, for example only the caller's company, never what the client sends.",
+							"**Sessions** are stored in MongoDB and their secrets rotate every week.",
+							"**Leaked secrets are rotated**, not just removed from the repository."
+						]
+					}
+				]
+			},
+			{
+				"title": "Before release",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"Check that every new route has an `ensure` rule and every CRUD query is scoped.",
+							"Check that no secret appears in the repository or in its history.",
+							"Keep Node.js and module dependencies on supported versions."
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": {
+		"title": "Examples",
+		"lead": "The files of one waw module, from it.webart.work's form module.",
+		"sections": [
+			{
+				"title": "module.json",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Two CRUD collections: the fields an update may change, and which deletes are allowed."
+					},
+					{
+						"type": "code",
+						"code": "{\n\t\"name\": \"Form\",\n\t\"crud\": [\n\t\t{ \"name\": \"form\", \"update\": { \"keys\": [\"title\"] }, \"delete\": [\"\"] },\n\t\t{\n\t\t\t\"name\": \"formcomponent\",\n\t\t\t\"update\": { \"keys\": [\"name\", \"key\", \"props\", \"components\"] },\n\t\t\t\"delete\": [\"\"]\n\t\t}\n\t],\n\t\"dependencies\": {}\n}"
+					}
+				]
+			},
+			{
+				"title": "A collection",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "module.exports = function (waw) {\n\tconst Schema = waw.mongoose.Schema({\n\t\tappId: String,\n\t\tdomain: String,\n\t\ttitle: String,\n\t});\n\n\treturn (waw.Form = waw.mongoose.model('Form', Schema));\n};"
+					}
+				]
+			},
+			{
+				"title": "CRUD routes with rules",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Anyone may read forms of their own site; only admins create, update and delete them."
+					},
+					{
+						"type": "code",
+						"code": "module.exports = async function (waw) {\n\twaw.crud.config('form', {\n\t\tcreate: { ensure: waw.role('admin') },\n\t\tget: {\n\t\t\tensure: waw.next,\n\t\t\tquery: (req) => ({ domain: req.get('host') }),\n\t\t},\n\t\tupdate: {\n\t\t\tensure: waw.role('admin'),\n\t\t\tquery: (req) => ({ _id: req.body._id }),\n\t\t},\n\t\tdelete: {\n\t\t\tensure: waw.role('admin'),\n\t\t\tquery: (req) => ({ _id: req.body._id }),\n\t\t},\n\t});\n};"
+					}
+				]
+			},
+			{
+				"title": "A custom route",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "A router under its own path, for signed-in users only (`waw.ensure`)."
+					},
+					{
+						"type": "code",
+						"code": "module.exports = async function (waw) {\n\tconst router = waw.router('/api/form');\n\n\trouter.get('/count', waw.ensure, async (req, res) => {\n\t\tres.json(await waw.Form.countDocuments({ domain: req.get('host') }));\n\t});\n};"
+					}
+				]
+			},
+			{
+				"title": "By package",
+				"blocks": [
+					{
+						"type": "examples"
+					}
+				]
+			}
+		]
+	}
+}

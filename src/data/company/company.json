@@ -1,0 +1,123 @@
+{
+	"_id": "itkamianets-api",
+	"name": "IT Kamianets API Framework",
+	"title": "IT Kamianets API Framework: фреймворк для створення бекенд API",
+	"description": "Фреймворк для створення бекенд API з багаторазових модулів: рантайм waw, серверний рушій з Express, MongoDB і Socket.IO, готові модулі та конструктори.",
+	"image": "https://api.itkamianets.com/framework-social.jpg",
+	"siteUrl": "https://api.itkamianets.com",
+	"lang": "uk",
+	"locale": "uk_UA",
+	"logo": "/framework-logo.png",
+	"defaultSeo": {
+		"title": "IT Kamianets API Framework: фреймворк для створення бекенд API",
+		"description": "Фреймворк для створення бекенд API з багаторазових модулів: рантайм waw, серверний рушій з Express, MongoDB і Socket.IO, готові модулі та конструктори.",
+		"keywords": [
+			"бекенд",
+			"API",
+			"Node.js",
+			"waw",
+			"Express",
+			"MongoDB",
+			"NestJS",
+			"API ITKP",
+			"IT Kamianets"
+		],
+		"author": "IT Kamianets",
+		"image": "https://api.itkamianets.com/framework-social.jpg"
+	},
+	"pageSeo": {
+		"/packages": {
+			"title": "Пакети",
+			"description": "Каталог пакетів фреймворку: рантайм waw, CLI waw-core, серверний рушій waw-sem і модулі для користувачів, форм, перекладів, файлів і Telegram."
+		},
+		"/constructors": {
+			"title": "Конструктори",
+			"description": "Стартові репозиторії для бекенд API: waw API на Node.js з Express і MongoDB, а згодом NestJS API."
+		},
+		"/apis": {
+			"title": "API",
+			"description": "Бекенд API, створені на IT Kamianets API Framework, і клієнти, що їх викликають. Перший приклад: it.webart.work."
+		},
+		"/docs": {
+			"title": "Документація",
+			"description": "Документація IT Kamianets API Framework: огляд, створення API, встановлення, архітектура, безпека та приклади."
+		},
+		"/docs/build-an-api": {
+			"title": "Створити API",
+			"description": "Як створити бекенд API на IT Kamianets API Framework: склонуйте конструктор, налаштуйте config.json і додайте модулі з колекціями та маршрутами."
+		},
+		"/docs/installation": {
+			"title": "Встановлення",
+			"description": "Що потрібно для API: Node.js 24, глобальний waw, MongoDB, і як встановлюються модулі фреймворку."
+		},
+		"/docs/architecture": {
+			"title": "Архітектура",
+			"description": "Шари IT Kamianets API Framework: рантайм waw, CLI, серверний рушій waw-sem, модулі та ваш проєкт, і як виконується запит."
+		},
+		"/docs/security": {
+			"title": "Безпека",
+			"description": "Принципи безпеки бекенд API на IT Kamianets API Framework: секрети, ролі, сесії, CRUD-обмеження та оновлення."
+		},
+		"/docs/examples": {
+			"title": "Приклади",
+			"description": "Приклади модулів на IT Kamianets API Framework: колекція, CRUD-маршрути з обмеженнями і власний маршрут."
+		},
+		"/packages/waw": {
+			"title": "waw",
+			"description": "Команда waw і завантажувач модулів: читає конфіг, знаходить модулі, встановлює їхні залежності, упорядковує їх і запускає або команду CLI, або рантайм."
+		},
+		"/packages/waw-core": {
+			"title": "waw-core",
+			"description": "Типовий CLI кожного waw-проєкту (new, add, sync, start, stop) і два помічники рантайму: waw.wait та waw.http."
+		},
+		"/packages/waw-sem": {
+			"title": "waw-sem",
+			"description": "Серверний рушій: Express, MongoDB з Mongoose і сесіями, Socket.IO та генератор CRUD, яким керує module.json."
+		},
+		"/packages/waw-user": {
+			"title": "waw-user",
+			"description": "Реєстрація та вхід через email і пароль або Google, JWT у cookie чи заголовку, скидання пароля, ролі та CRUD користувачів."
+		},
+		"/packages/waw-form": {
+			"title": "waw-form",
+			"description": "Динамічні описи форм для фронтендів: форми й вкладені компоненти, розділені за доменом або app id."
+		},
+		"/packages/waw-translate": {
+			"title": "waw-translate",
+			"description": "Ранній модуль перекладу: колекція Translate як кеш і невеликий помічник для DeepL. Робочих публічних маршрутів поки немає."
+		},
+		"/packages/waw-cloudflare": {
+			"title": "waw-cloudflare",
+			"description": "Файли в Cloudflare R2: завантаження з браузера за підписаним посиланням, base64-завантаження з сервера, публічні або підписані URL, видалення і CLI."
+		},
+		"/packages/waw-telegram": {
+			"title": "waw-telegram",
+			"description": "Telegram-бот (grammY) і маршрут контактів, що пересилає повідомлення з сайтів у потрібний Telegram-чат."
+		},
+		"/constructors/waw": {
+			"title": "waw API",
+			"description": "Стартер для бекенд API на waw: core і sem з npm та готові модулі user, form, cloudflare, telegram і translate."
+		},
+		"/constructors/nest": {
+			"title": "NestJS API",
+			"description": "Запланований стартер для команд, яким потрібні NestJS і TypeScript замість waw. Роботу ще не почато: репозиторію поки немає, а стек і вміст не визначені."
+		},
+		"/apis/it-webart-work": {
+			"title": "it.webart.work",
+			"description": "Один waw-бекенд для багатьох продуктів: сайти компаній і їхні адмін-панелі, магазини, ресторанні застосунки, робочі процеси, файли й боти."
+		},
+		"/development": {
+			"title": "Відкрита розробка",
+			"description": "Дорожні карти, пакети та тижневий план розробки IT Kamianets API Framework: голосуйте, коментуйте та пропонуйте свої ідеї."
+		}
+	},
+	"structuredData": {
+		"type": "Organization",
+		"addressLocality": "Kamianets-Podilskyi",
+		"addressCountry": "UA",
+		"sameAs": [
+			"https://github.com/IT-Kamianets",
+			"https://github.com/WebArtWork"
+		]
+	}
+}

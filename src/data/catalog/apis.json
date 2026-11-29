@@ -1,0 +1,122 @@
+[
+	{
+		"slug": "it-webart-work",
+		"name": "it.webart.work",
+		"icon": "layers",
+		"tagline": "The Web Art Work production API",
+		"status": "released",
+		"description": "One waw back end for many products: company sites and their admin panels, shops and restaurant apps, project workflows, files and generated images, payments, delivery, quantum computing experiments and MCP servers for AI assistants. Almost everything lives in local modules under server/, on waw-core and waw-sem. Its route reference is published at it.webart.work/docs.",
+		"constructorSlug": "waw",
+		"packages": [
+			"waw",
+			"waw-core",
+			"waw-sem",
+			"waw-user",
+			"waw-form",
+			"waw-cloudflare",
+			"waw-telegram",
+			"waw-translate"
+		],
+		"parts": [
+			{
+				"name": "user",
+				"text": "Sign-in with email and password or Google, JWT, password reset, roles and user CRUD. Loads before every other module.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "company",
+				"text": "Companies with owner, moderator and employee rights, and their data: clients, reviews, articles, menus, orders, events, jobs, projects and tasks.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "form",
+				"text": "Form and form-component CRUD, scoped by domain or app id.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "pay",
+				"text": "Payments: Monobank invoices with status and webhook, plus LiqPay and Stripe providers.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "cloudflare",
+				"text": "Cloudflare R2 uploads, signed URLs and waw.base64ToUrl.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "asset",
+				"text": "Asset records; generates images with the OpenAI Images API and stores them through cloudflare.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "assetra",
+				"text": "The API of the Assetra site: assets, models and collections in its Firestore, with Google sign-in.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "quantum",
+				"text": "Bring-your-own IBM Quantum credentials, budgets, circuits, a local simulator, hardware jobs and optimisation with classical baselines.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "telegram",
+				"text": "The Telegram bot and the contact route for site forms and order alerts.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "mcp",
+				"text": "MCP servers over HTTP: the team's workflow MCP and MCP servers for client products.",
+				"url": "https://it.webart.work/docs"
+			},
+			{
+				"name": "docs",
+				"text": "Serves the API docs site at /docs and builds the route reference from each module's routesMeta.",
+				"url": "https://it.webart.work/docs"
+			}
+		],
+		"applications": [
+			{
+				"name": "ngx-bos",
+				"text": "The Angular business operating system template; its production build calls this API.",
+				"url": "https://github.com/WebArtWork/ngx-bos",
+				"constructorSlug": "waw"
+			},
+			{
+				"name": "ngx-default",
+				"text": "The Angular starter template, set to this API in production.",
+				"url": "https://github.com/WebArtWork/ngx-default",
+				"constructorSlug": "waw"
+			},
+			{
+				"name": "ngx-horeca",
+				"text": "The Angular template for restaurants, cafés and hotels.",
+				"url": "https://github.com/WebArtWork/ngx-horeca",
+				"constructorSlug": "waw"
+			},
+			{
+				"name": "webart.work",
+				"text": "The Web Art Work site, including the workflow pages and MCP tokens.",
+				"url": "https://webart.work",
+				"constructorSlug": "waw"
+			},
+			{
+				"name": "Assetra site",
+				"text": "The 3D asset library; it reads and writes through /api/assetra and stores files through /api/cloudflare.",
+				"url": "https://assetra.itkamianets.com",
+				"constructorSlug": "waw"
+			}
+		],
+		"features": [
+			"One API for many team products and client sites.",
+			"Conventional CRUD from module.json, with access set in each module's api.js.",
+			"A generated route reference with the access level of each route.",
+			"MCP servers that let AI assistants work with the team's backlog.",
+			"Modules without their config switch themselves off, so a local copy runs with less setup."
+		],
+		"roadmap": [
+			"Move the shared modules back to their WebArtWork/waw-<name> repositories",
+			"Working routes in the translate module",
+			"Access hooks for the telegramchannel CRUD"
+		]
+	}
+]

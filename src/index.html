@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <title>IT Kamianets API Framework: фреймворк для створення бекенд API</title>
+    <base href="/" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        const storedMode = localStorage.getItem('theme.mode');
+        const preferredMode =
+          storedMode === 'dark' || storedMode === 'light' ? storedMode : 'dark';
+        document.documentElement.setAttribute('data-mode', preferredMode);
+      } catch {}
+    </script>
+
+    <meta
+      name="description"
+      content="Фреймворк для створення бекенд API з багаторазових модулів: рантайм waw, серверний рушій з Express, MongoDB і Socket.IO, готові модулі та конструктори."
+    />
+    <meta name="author" content="IT Kamianets" />
+    <meta name="robots" content="index, follow" />
+
+    <meta itemprop="name" content="IT Kamianets API Framework" />
+    <meta
+      itemprop="description"
+      content="Фреймворк для створення бекенд API з багаторазових модулів: рантайм waw, серверний рушій з Express, MongoDB і Socket.IO, готові модулі та конструктори."
+    />
+    <meta itemprop="image" content="https://api.itkamianets.com/framework-social.jpg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IT Kamianets API Framework" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:url" content="https://api.itkamianets.com/" />
+    <meta property="og:title" content="IT Kamianets API Framework: фреймворк для створення бекенд API" />
+    <meta
+      property="og:description"
+      content="Фреймворк для створення бекенд API з багаторазових модулів: рантайм waw, серверний рушій з Express, MongoDB і Socket.IO, готові модулі та конструктори."
+    />
+    <meta property="og:image" content="https://api.itkamianets.com/framework-social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="IT Kamianets API Framework і з’єднані модулі" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IT Kamianets API Framework: фреймворк для створення бекенд API" />
+    <meta
+      name="twitter:description"
+      content="Фреймворк для створення бекенд API з багаторазових модулів: рантайм waw, серверний рушій з Express, MongoDB і Socket.IO, готові модулі та конструктори."
+    />
+    <meta name="twitter:image" content="https://api.itkamianets.com/framework-social.jpg" />
+    <meta name="twitter:image:src" content="https://api.itkamianets.com/framework-social.jpg" />
+    <meta name="twitter:image:alt" content="IT Kamianets API Framework і з’єднані модулі" />
+
+    <link rel="canonical" href="https://api.itkamianets.com/" />
+    <link rel="icon" type="image/png" sizes="64x64" href="framework-favicon.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://api.itkamianets.com/#organization",
+            "name": "IT Kamianets",
+            "url": "https://api.itkamianets.com/",
+            "logo": "https://api.itkamianets.com/framework-logo.png",
+            "sameAs": ["https://github.com/IT-Kamianets", "https://github.com/WebArtWork"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://api.itkamianets.com/#website",
+            "name": "IT Kamianets API Framework",
+            "url": "https://api.itkamianets.com/",
+            "description": "Фреймворк для створення бекенд API з багаторазових модулів: рантайм waw, серверний рушій з Express, MongoDB і Socket.IO, готові модулі та конструктори.",
+            "inLanguage": "uk",
+            "publisher": { "@id": "https://api.itkamianets.com/#organization" }
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

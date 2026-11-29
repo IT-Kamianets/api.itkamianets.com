@@ -1,0 +1,553 @@
+[
+	{
+		"slug": "waw",
+		"name": "waw",
+		"group": "Runtime",
+		"status": "released",
+		"summary": "The waw command and module loader: reads the config, finds modules, installs their dependencies, orders them and runs either a CLI command or the runtime.",
+		"purpose": "Every API built on the framework starts from waw. The loader itself is deliberately tiny: it knows nothing about Express, MongoDB or routes. It merges the global and project config, discovers local modules in the server folder and global modules listed in config.json, installs each module's npm dependencies into that module's own folder, sorts modules by their before and after rules, and then either dispatches a command from a module's cli.js or loads every module's index.js with one shared waw object. Everything else comes from modules.",
+		"dependencies": [],
+		"version": "26.1.2",
+		"license": "MIT",
+		"packageId": "@wawjs/cli",
+		"install": "npm install -g @wawjs/cli",
+		"requirements": [
+			"Node.js 24 or later",
+			"npm in PATH",
+			"git, for global modules synced from GitHub"
+		],
+		"usage": "Install the command globally and run waw in the project folder. Without arguments it starts the runtime; with a command, such as waw add, it runs the cli.js of the module that defines it. List global modules in config.json under modules, and keep secrets in server.json.",
+		"current": [
+			"Published on npm as @wawjs/cli 26.1.2; the command is still waw. The older unscoped waw package stops at 26.1.0.",
+			"Merges config in this order, later wins: global config.json, global server.json, project config.json, project server.json.",
+			"Global module sources: waw and itkp (GitHub repositories named waw-<name>), npm (@wawjs/waw-<name>) or any npm package name.",
+			"Runs the production API it.webart.work."
+		],
+		"features": [
+			"Module discovery: local modules from the server folder, global modules from config.json.",
+			"Per-module dependencies: npm i --prefix into each module folder, without saving metadata or a lockfile.",
+			"Load order from before and after in module.json; \"*\" means all other modules.",
+			"CLI dispatch: commands live in files named exactly cli.js, scanned from the last module to the first, so later modules can override earlier ones.",
+			"Runtime bootstrap: each module's index.js gets the same waw object, in order.",
+			"Project type detection: angular.json, react.json, vue.json or wjst.json load the matching global module."
+		],
+		"examples": [
+			"A back-end API with waw-core, waw-sem and a few local modules, such as it.webart.work.",
+			"A project-specific CLI: one module with a cli.js that adds commands to waw."
+		],
+		"roadmap": [
+			"Move the starters from the old waw package to @wawjs/cli (waw-default still pins waw 26.1.0 in package.json)"
+		],
+		"related": [
+			"waw-core",
+			"waw-sem"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "config.json modules",
+				"text": "Map of global modules to their source: waw, itkp, npm or an npm package name."
+			},
+			{
+				"name": "module.json",
+				"text": "A module's manifest: dependencies, before, after and priority, plus fields other modules read, such as crud."
+			},
+			{
+				"name": "index.js",
+				"text": "The module's runtime entry: an async function that receives the shared waw object."
+			},
+			{
+				"name": "cli.js",
+				"text": "The module's CLI commands, dispatched by the first argument of waw."
+			},
+			{
+				"name": "waw.config",
+				"text": "The merged config of the global install and the project."
+			},
+			{
+				"name": "waw.modules",
+				"text": "The loaded modules in their final order, with their paths and file lists."
+			}
+		],
+		"example": "// config.json\n{\n\t\"name\": \"My API\",\n\t\"port\": 8080,\n\t\"modules\": { \"core\": \"npm\", \"sem\": \"npm\" }\n}\n\n// server/hello/index.js\nmodule.exports = async (waw) => {\n\tconsole.log(`${waw.config.name} is starting`);\n};",
+		"repo": "https://github.com/WebArtWork/waw"
+	},
+	{
+		"slug": "waw-core",
+		"name": "waw-core",
+		"group": "Core",
+		"status": "released",
+		"summary": "The default CLI of every waw project (new, add, sync, start, stop) and two runtime helpers: waw.wait and waw.http.",
+		"purpose": "waw-core is the first module waw loads. It gives a project the commands people use every day: create a project from a template, add a module, sync modules with their repositories, run the API under PM2 and print the merged agent instructions. It stays small on purpose: Express, MongoDB, routing, CRUD and sessions belong to waw-sem and to project modules.",
+		"dependencies": [
+			"waw"
+		],
+		"version": "26.0.2",
+		"license": "MIT",
+		"packageId": "@wawjs/waw-core",
+		"install": "config.json: \"modules\": { \"core\": \"npm\" }",
+		"requirements": [
+			"Node.js 24 or later",
+			"The waw command (@wawjs/cli)",
+			"sharp, only for waw asset"
+		],
+		"usage": "Declare core in config.json under modules: \"npm\" installs @wawjs/waw-core from npm, \"waw\" syncs it from GitHub. Then use the commands in the terminal and waw.wait and waw.http in your modules.",
+		"current": [
+			"Published on npm as @wawjs/waw-core 26.0.2.",
+			"Commands: new, add, css, sync, asset, start, stop, restart, version, ai, wipe and update."
+		],
+		"features": [
+			"waw new: clones a template repository into a new folder and removes its git history; waw-default is the back-end choice.",
+			"waw add: scaffolds a module; a name that starts with waw- is synced from the WebArtWork repository of that name.",
+			"waw sync: pulls every module from the repo in its module.json, or publishes the current module with a message.",
+			"waw start, stop and restart: PM2 process control, configured by pm2 in config.json.",
+			"waw ai: prints the agent instructions of waw and every loaded module in one text.",
+			"waw.wait(ms) and waw.http(hostname): a delay and a small fetch-based HTTP client."
+		],
+		"examples": [
+			"Start a new API from waw-default with one command.",
+			"Run the production API under PM2 with waw start."
+		],
+		"roadmap": [],
+		"related": [
+			"waw",
+			"waw-sem"
+		],
+		"optional": [
+			"sharp: needed by waw asset to resize images to WebP."
+		],
+		"api": [
+			{
+				"name": "waw new <name> [repo]",
+				"text": "Creates a project from a template repository."
+			},
+			{
+				"name": "waw add <name>",
+				"text": "Adds a module to the project; in an API project waw-sem's version creates api.js, the collection and module.json."
+			},
+			{
+				"name": "waw sync [message]",
+				"text": "Without a message, overwrites modules from their repositories; with one, publishes the module."
+			},
+			{
+				"name": "waw start | stop | restart",
+				"text": "Controls the API process through PM2."
+			},
+			{
+				"name": "waw version",
+				"text": "Prints the install path, the version and the modules waw can see."
+			},
+			{
+				"name": "waw ai",
+				"text": "Prints the merged agent instructions of the project."
+			},
+			{
+				"name": "waw.wait(ms)",
+				"text": "Returns a promise that resolves after ms milliseconds."
+			},
+			{
+				"name": "waw.http(hostname, port)",
+				"text": "A small client with get, post, put, patch, delete and editable headers."
+			}
+		],
+		"example": "npm install -g @wawjs/cli\nwaw new my-api 1     # 1 = waw Server (waw-default)\ncd my-api\nwaw                  # development\nwaw add project      # new module in server/project\nwaw start            # production under PM2",
+		"repo": "https://github.com/WebArtWork/waw-core"
+	},
+	{
+		"slug": "waw-sem",
+		"name": "waw-sem",
+		"group": "Core",
+		"status": "released",
+		"summary": "The server engine: Express, MongoDB with Mongoose and sessions, Socket.IO and a CRUD generator driven by module.json.",
+		"purpose": "waw-sem turns an ordered set of modules into a running API. It starts Express and the HTTP server, connects MongoDB when config.mongo is set and stores sessions there, opens Socket.IO, then loads every *.collection.js file (models) before every *.api.js file (routes). A crud block in a module's module.json becomes ready routes under /api/<name>, and waw.crud.config lets the module decide who may call each action and what they see.",
+		"dependencies": [
+			"waw",
+			"waw-core"
+		],
+		"version": "26.0.1",
+		"license": "MIT",
+		"packageId": "@wawjs/waw-sem",
+		"install": "config.json: \"modules\": { \"core\": \"npm\", \"sem\": \"npm\" }",
+		"requirements": [
+			"Node.js 24 or later",
+			"waw-core, loaded before it",
+			"MongoDB, only when config.mongo is set"
+		],
+		"usage": "Add sem next to core in config.json and set port and mongo. Put models in *.collection.js, routes in api.js or *.api.js, and declare conventional CRUD in module.json. Override access and queries per action with waw.crud.config. GET /status returns true when the server is up.",
+		"current": [
+			"Published on npm as @wawjs/waw-sem 26.0.1.",
+			"Express 5, Mongoose 9 and Socket.IO 4, installed into the module's own folder.",
+			"Serves every route of it.webart.work."
+		],
+		"features": [
+			"Express and HTTP with CORS, cookies, a 10 MB body limit and GET /status.",
+			"MongoDB through Mongoose, with session storage in Mongo; session secrets rotate weekly.",
+			"Socket.IO: waw.socket.emit for the server, and create, update, unique and delete events passed on to other clients.",
+			"CRUD generator: create, get, fetch, update, unique and delete routes from module.json.",
+			"Per-action hooks: required, ensure, query, sort, skip, limit, select and populate.",
+			"Guards: waw.ensure for signed-in users and waw.role for role checks.",
+			"The server keeps running if MongoDB is down; only Mongo routes fail."
+		],
+		"examples": [
+			"A module with one collection and full CRUD from five lines of module.json.",
+			"Public reading and admin-only writing for the same resource, set in api.js."
+		],
+		"roadmap": [],
+		"related": [
+			"waw-core",
+			"waw-user"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "waw.router(basePath)",
+				"text": "Mounts an Express router at the path and returns it."
+			},
+			{
+				"name": "waw.crud.config(part, config)",
+				"text": "Overrides required, ensure, query, sort, skip, limit, select or populate for each CRUD action."
+			},
+			{
+				"name": "waw.ensure",
+				"text": "Middleware that lets through only signed-in users."
+			},
+			{
+				"name": "waw.role(roles, middleware)",
+				"text": "Middleware that checks the user's role flags."
+			},
+			{
+				"name": "waw.next, waw.block",
+				"text": "Middleware that always allows or always refuses."
+			},
+			{
+				"name": "waw.mongoose",
+				"text": "The Mongoose instance for models in *.collection.js."
+			},
+			{
+				"name": "waw.socket.emit(event, payload, room)",
+				"text": "Sends a Socket.IO event to all clients or to one room."
+			},
+			{
+				"name": "waw.app, waw.server, waw.express",
+				"text": "The Express app, the HTTP server and Express itself."
+			}
+		],
+		"example": "// server/project/module.json\n{\n\t\"name\": \"Project\",\n\t\"crud\": {\n\t\t\"unique\": [\"url\"],\n\t\t\"update\": { \"keys\": [\"name\", \"description\", \"data\"] },\n\t\t\"delete\": [\"\"]\n\t}\n}\n\n// server/project/api.js\nmodule.exports = async (waw) => {\n\twaw.crud.config(\"project\", {\n\t\tget: { ensure: waw.next, query: () => ({}) },\n\t\tupdate: { ensure: waw.role(\"admin\"), query: (req) => ({ _id: req.body._id }) },\n\t});\n};",
+		"repo": "https://github.com/WebArtWork/waw-sem"
+	},
+	{
+		"slug": "waw-user",
+		"name": "waw-user",
+		"group": "Modules",
+		"status": "released",
+		"summary": "Sign-up and sign-in with email and password or Google, JWT in a cookie or header, password reset, roles and user CRUD.",
+		"purpose": "Most APIs need to know who is calling. waw-user loads before every other project module and sets req.user from a JWT in the authToken cookie or the token header, so later routes can use waw.ensure and waw.role. Roles are flags in user.is, re-read from MongoDB, so a removed role stops working before the token expires.",
+		"dependencies": [
+			"waw-sem"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "",
+		"install": "waw add waw-user",
+		"requirements": [
+			"MongoDB",
+			"An SMTP server, for password reset mail",
+			"Firebase projects, for Google sign-in"
+		],
+		"usage": "Not on npm: copy it into the project with waw add waw-user, or list \"user\": \"waw\" in config.json modules to sync it from GitHub. Set user.is to give roles to emails, mail for reset codes and firebase.projectIds for Google sign-in. Keep the signing key and mail credentials in server.json.",
+		"current": [
+			"Runs in it.webart.work and ships in waw-default as server/user.",
+			"The WebArtWork/waw-user repository holds an older version (last updated in 2024) with plans and features; the production version lives in those projects."
+		],
+		"features": [
+			"Email and password sign-up and sign-in, with rate limits per email.",
+			"Google sign-in through Firebase Authentication ID tokens.",
+			"Password reset by a mailed code that expires in 15 minutes.",
+			"Roles as flags in user.is, given to emails from config.",
+			"Generated CRUD for users and developer profiles; passwords and reset codes are never returned.",
+			"An iframe bridge at /embed/bridge for allowed origins."
+		],
+		"examples": [
+			"Admin-only routes in any module with waw.role(\"admin\").",
+			"One account across the team's Angular sites through Google sign-in."
+		],
+		"roadmap": [
+			"Publish the production version to the WebArtWork/waw-user repository"
+		],
+		"related": [
+			"waw-sem",
+			"waw-form",
+			"waw-cloudflare"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "POST /api/user/sign",
+				"text": "Registers with email and password and sets the cookie."
+			},
+			{
+				"name": "POST /api/user/login",
+				"text": "Signs in with email and password."
+			},
+			{
+				"name": "POST /api/user/firebase",
+				"text": "Signs in or creates an account from a Firebase ID token of a verified Google account."
+			},
+			{
+				"name": "POST /api/user/request, /api/user/change",
+				"text": "Mails a reset code, then sets a new password with it."
+			},
+			{
+				"name": "GET /api/user/verify",
+				"text": "Returns the current user or false."
+			},
+			{
+				"name": "GET /api/user/logout",
+				"text": "Clears the cookie."
+			},
+			{
+				"name": "/api/user/fetchme, /api/user/update",
+				"text": "Reads and updates the signed-in user's own profile."
+			}
+		],
+		"example": "// config.json\n{\n\t\"modules\": { \"core\": \"npm\", \"sem\": \"npm\", \"user\": \"waw\" },\n\t\"user\": { \"is\": { \"admin\": \"owner@example.com\" } }\n}\n\n// any module's api.js\nmodule.exports = async (waw) => {\n\tconst router = waw.router(\"/api/report\");\n\trouter.get(\"/mine\", waw.ensure, async (req, res) => res.json(req.user._id));\n\trouter.post(\"/secret\", waw.role(\"admin\"), async (req, res) => res.json(true));\n};",
+		"repo": "https://github.com/WebArtWork/waw-user"
+	},
+	{
+		"slug": "waw-form",
+		"name": "waw-form",
+		"group": "Modules",
+		"status": "released",
+		"summary": "Dynamic form definitions for front ends: forms and nested components, scoped by domain or app id.",
+		"purpose": "Front ends such as the Angular form builder in the ngx packages keep their forms in the API instead of in code. A form has a title; its components are nested building blocks with a key, props and child components. Every form belongs to a site through its domain or an appId, so one API serves forms for many sites. Reading is public and changing is admin only.",
+		"dependencies": [
+			"waw-sem",
+			"waw-user"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "",
+		"install": "waw add waw-form",
+		"requirements": [
+			"MongoDB",
+			"waw-user, for the admin role"
+		],
+		"usage": "Not on npm: copy it with waw add waw-form or list \"form\": \"waw\" in config.json modules. Front ends read forms with GET /api/form/get?appId=..., and admins edit them through the generated update routes.",
+		"current": [
+			"Runs in it.webart.work and ships in waw-default as server/form.",
+			"The WebArtWork/waw-form repository has an older version with a single collection; formcomponent exists only in the production copies."
+		],
+		"features": [
+			"Form and Formcomponent collections.",
+			"Scoped by request host or appId, so sites never see each other's forms.",
+			"Generated CRUD only: public get and fetch, admin create, update and delete."
+		],
+		"examples": [
+			"A contact form whose fields an admin changes without a new front-end release."
+		],
+		"roadmap": [
+			"Publish the production version to the WebArtWork/waw-form repository"
+		],
+		"related": [
+			"waw-sem",
+			"waw-user"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "GET /api/form/get",
+				"text": "Public: the forms of an appId, or of the request host."
+			},
+			{
+				"name": "POST /api/form/fetch",
+				"text": "Public: one form by _id."
+			},
+			{
+				"name": "POST /api/form/create, update, delete",
+				"text": "Admin only: manage forms."
+			},
+			{
+				"name": "/api/formcomponent/*",
+				"text": "The same routes for form components."
+			}
+		],
+		"example": "// server/form/module.json (crud part)\n\"crud\": [\n\t{ \"name\": \"form\", \"update\": { \"keys\": [\"title\"] }, \"delete\": [\"\"] },\n\t{ \"name\": \"formcomponent\", \"update\": { \"keys\": [\"name\", \"key\", \"props\", \"components\"] }, \"delete\": [\"\"] }\n]\n\n// a front end\nconst forms = await fetch(\"https://api.example.com/api/form/get?appId=my-app\").then((r) => r.json());",
+		"repo": "https://github.com/WebArtWork/waw-form"
+	},
+	{
+		"slug": "waw-translate",
+		"name": "waw-translate",
+		"group": "Modules",
+		"status": "in-progress",
+		"summary": "An early translation module: a Translate collection as a cache and a small DeepL helper. No working public routes yet.",
+		"purpose": "waw-translate is where translation features for waw APIs belong. Today it is a starting point: a Translate collection meant to cache the original text, the target language and the translation, a router at /api/translate with no handler yet, and a helper that calls the DeepL API.",
+		"dependencies": [
+			"waw-sem"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "",
+		"install": "waw add waw-translate",
+		"requirements": [
+			"MongoDB",
+			"A DeepL API key, for real translations"
+		],
+		"usage": "Not on npm: copy it with waw add waw-translate or list \"translate\": \"waw\" in config.json modules. Put the DeepL key in server.json as deepl. Build new routes here, with a guard, so anonymous callers cannot spend the key.",
+		"current": [
+			"Loaded in it.webart.work and waw-default, but it does not serve working routes.",
+			"With a deepl key it runs a test translation on every start, which spends API quota.",
+			"The WebArtWork/waw-translate repository holds a different, older router; the versions are not in step."
+		],
+		"features": [
+			"Translate collection: language, origin and translation.",
+			"translate(target_lang, text, apiKey): calls the DeepL Free endpoint and returns the text."
+		],
+		"examples": [],
+		"roadmap": [
+			"Routes that translate and cache text, behind a guard",
+			"Remove the startup test translation",
+			"One version in the repository and in the projects"
+		],
+		"related": [
+			"waw-sem"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "waw.Translate",
+				"text": "The Mongoose model of cached translations."
+			},
+			{
+				"name": "translate(target_lang, text, apiKey)",
+				"text": "The DeepL helper in util.js."
+			}
+		],
+		"example": "const { translate } = require(\"./util\");\n\nconst es = await translate(\"ES\", \"Hello, how are you?\", waw.config.deepl);",
+		"repo": "https://github.com/WebArtWork/waw-translate"
+	},
+	{
+		"slug": "waw-cloudflare",
+		"name": "waw-cloudflare",
+		"group": "Modules",
+		"status": "released",
+		"summary": "Files on Cloudflare R2: presigned browser uploads, server base64 uploads, public or signed URLs, deletion and a CLI.",
+		"purpose": "APIs that store images and documents use waw-cloudflare instead of writing to disk. A browser asks for an upload intent and sends the file straight to R2; server code calls waw.base64ToUrl to store generated files and get a URL back. Keys follow <container>/<fileId>/<variant>, and deleting a file removes its whole prefix.",
+		"dependencies": [
+			"waw-sem",
+			"waw-user"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "",
+		"install": "waw add waw-cloudflare",
+		"requirements": [
+			"A Cloudflare R2 bucket and an API token",
+			"waw-user, for signed-in uploaders"
+		],
+		"usage": "Not on npm: copy it with waw add waw-cloudflare or list \"cloudflare\": \"waw\" in config.json modules. Put the cloudflare block (account, bucket, keys, public URL, limits) in server.json; without it the module does nothing. Save the returned publicUrl or key in your own collection: upload records live only in memory.",
+		"current": [
+			"Runs in it.webart.work and ships in waw-default as server/cloudflare; the repository is current.",
+			"The asset module of it.webart.work stores AI-generated images through it."
+		],
+		"features": [
+			"Upload intents: a presigned PUT URL for direct browser uploads.",
+			"Base64 uploads from the server, limited by sem's 10 MB JSON body.",
+			"Public URLs through publicBaseUrl, otherwise signed URLs that expire.",
+			"Size and MIME limits from config (413 and 415 errors).",
+			"waw.base64ToUrl for other modules.",
+			"CLI: waw cloudflare upload and waw cloudflare list."
+		],
+		"examples": [
+			"User avatars uploaded from the browser straight to R2.",
+			"Images generated on the server and saved as a public URL."
+		],
+		"roadmap": [],
+		"related": [
+			"waw-sem",
+			"waw-user"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "POST /api/cloudflare/upload-intent",
+				"text": "Returns an id, a key and a presigned uploadUrl for a direct PUT."
+			},
+			{
+				"name": "POST /api/cloudflare/confirm",
+				"text": "Marks an upload as done."
+			},
+			{
+				"name": "POST /api/cloudflare/upload-base64",
+				"text": "Uploads a base64 file from the request body."
+			},
+			{
+				"name": "GET /api/cloudflare/:id/url",
+				"text": "The public or signed URL of a file uploaded since the last restart."
+			},
+			{
+				"name": "DELETE /api/cloudflare/:id",
+				"text": "Deletes the file's whole prefix."
+			},
+			{
+				"name": "waw.base64ToUrl(base64, container, options)",
+				"text": "Stores a file from server code and returns its URL."
+			}
+		],
+		"example": "// server code\nconst url = await waw.base64ToUrl(base64String, \"openai\", { name: \"logo.png\", mime: \"image/png\" });\n\n// terminal\nwaw cloudflare upload general default ./default.jpg\nwaw cloudflare list general",
+		"repo": "https://github.com/WebArtWork/waw-cloudflare"
+	},
+	{
+		"slug": "waw-telegram",
+		"name": "waw-telegram",
+		"group": "Modules",
+		"status": "released",
+		"summary": "A Telegram bot (grammY) and a contact route that forwards site messages to the right Telegram chat.",
+		"purpose": "Websites post a short message, such as a contact form or an order alert, and the API sends it to Telegram. The message goes to the chat id the caller sends, or to the channel a company registered, so each site's messages reach its owner. Sending the text id to the bot replies with that chat's id.",
+		"dependencies": [
+			"waw-sem"
+		],
+		"version": "",
+		"license": "MIT",
+		"packageId": "",
+		"install": "waw add waw-telegram",
+		"requirements": [
+			"A Telegram bot token from BotFather",
+			"A Company model with a slug, for messages addressed by company"
+		],
+		"usage": "Not on npm: copy it with waw add waw-telegram (it ships in waw-default). Put the bot token in server.json as telegram; without it the module does nothing. Sites call POST /api/telegram/contact with a message and either a chat id or a company slug.",
+		"current": [
+			"Runs in it.webart.work and ships in waw-default as server/telegram.",
+			"The WebArtWork/waw-telegram repository holds a 2022 notifier on slimbot; the grammY version lives only in those projects."
+		],
+		"features": [
+			"Contact route rate limited to 5 requests per hour per IP.",
+			"A caller's chat id always wins; it must keep working for existing sites.",
+			"A named company without a channel gets 404 instead of the shared chat.",
+			"Telegramchannel collection that links a chat to a company."
+		],
+		"examples": [
+			"Order alerts from a shop site to the owner's Telegram group."
+		],
+		"roadmap": [
+			"Set the telegramchannel CRUD keys to chat and company and add access hooks",
+			"Publish the production version to the WebArtWork/waw-telegram repository"
+		],
+		"related": [
+			"waw-sem",
+			"waw-user"
+		],
+		"optional": [],
+		"api": [
+			{
+				"name": "POST /api/telegram/contact",
+				"text": "Sends message to the chat id, or to the channel of the company slug."
+			},
+			{
+				"name": "/api/telegramchannel/*",
+				"text": "Generated CRUD for company channels."
+			}
+		],
+		"example": "await fetch(\"https://api.example.com/api/telegram/contact\", {\n\tmethod: \"POST\",\n\theaders: { \"Content-Type\": \"application/json\" },\n\tbody: JSON.stringify({ slug: \"my-company\", message: \"New request from the site\" }),\n});",
+		"repo": "https://github.com/WebArtWork/waw-telegram"
+	}
+]

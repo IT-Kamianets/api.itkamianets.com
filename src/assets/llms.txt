@@ -1,0 +1,28 @@
+# IT Kamianets API Framework
+
+Also called API ITKP.
+
+> A framework for building back-end APIs from reusable modules. Today it is waw: a small Node.js runtime and module loader (waw), the CLI (waw-core), the server engine with Express, MongoDB through Mongoose, sessions, Socket.IO and generated CRUD routes (waw-sem), and feature modules for users, forms, translations, Cloudflare R2 files and Telegram. Constructors (starter repositories): waw API (waw-default), with a NestJS constructor planned. it.webart.work is a production API built on it. Any team or GitHub organization can use it.
+
+## Packages
+
+- [packages.md](https://api.itkamianets.com/packages.md): every package with its purpose, usage, dependencies, API and install instructions, plus the constructors and APIs. Read this to choose modules for a new API.
+
+## Docs
+
+- [Build an API](https://api.itkamianets.com/docs/build-an-api): clone the waw-default constructor under your API's name, configure config.json (secrets in server.json), add modules with `waw add <name>`, write collections and routes, send framework changes back as pull requests.
+- [Installation](https://api.itkamianets.com/docs/installation): Node.js 24 LTS, MongoDB, the waw CLI (`npm i -g @wawjs/cli`), how framework modules are installed per module.
+- [Architecture](https://api.itkamianets.com/docs/architecture): layers (runtime, core, modules, constructors, your API), how waw starts a project, what waw-sem adds, the generated CRUD routes and `waw.crud.config`.
+- [Security](https://api.itkamianets.com/docs/security): secrets in server.json, `waw.ensure` and `waw.role` on every route, server-side query scoping, sessions with weekly secret rotation.
+- [Examples](https://api.itkamianets.com/docs/examples): module.json, a collection, CRUD routes with rules and a custom route, from a real module.
+- [Development](https://api.itkamianets.com/development): the live backlog, with roadmaps, packages and the weekly plan; visitors vote and send requests.
+
+## Related
+
+- [IT Kamianets AI Framework](https://ai.itkamianets.com): AI agents from reusable packages.
+- [IT Kamianets 3D Engine](https://3d.itkamianets.com): Unity packages for 3D games.
+
+## Source
+
+- [WebArtWork on GitHub](https://github.com/WebArtWork): one repository per waw package and constructor.
+- [This site](https://github.com/IT-Kamianets/api.itkamianets.com).

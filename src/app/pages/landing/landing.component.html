@@ -1,0 +1,201 @@
+<section
+	class="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-20"
+	aria-labelledby="framework-title"
+>
+	<div>
+		<p class="ds-mono ds-muted mb-4">API ITKP</p>
+		<h1 id="framework-title" class="ds-display">
+			{{ 'Build back-end APIs from reusable modules' | tr }}
+		</h1>
+		<p class="ds-lead mt-5 max-w-[38ch]">
+			{{
+				'A small Node.js runtime, a server engine with Express, MongoDB and Socket.IO, and ready modules for users, forms, files and messages.'
+					| tr
+			}}
+		</p>
+		<div class="mt-6">
+			<a class="ds-btn ds-btn-primary ds-btn-lg" routerLink="/packages">
+				<span>{{ 'Browse packages' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<p class="ds-supporting mt-6 max-w-[48ch]">
+			{{ 'Runs it.webart.work in production. A NestJS constructor is planned.' | tr }}
+		</p>
+	</div>
+
+	<div class="framework-art ds-card" aria-hidden="true"></div>
+</section>
+
+<!-- The one idea: modules plug into a small runtime -->
+<section class="border-y border-[var(--border)] bg-[var(--panel)]" aria-labelledby="engine-title">
+	<div
+		class="container-x grid grid-cols-[minmax(0,1fr)] gap-8 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20"
+	>
+		<div>
+			<h2 id="engine-title" class="ds-section-title">{{ 'Modules, not boilerplate' | tr }}</h2>
+			<p class="ds-lead mt-4 max-w-[36ch]">
+				{{
+					'waw loads your modules; waw-sem gives each one Express routes, Mongoose models and CRUD from its module.json.'
+						| tr
+				}}
+			</p>
+			<ol
+				class="m-0 mt-8 grid list-none gap-x-6 gap-y-3 p-0 leading-7 sm:grid-cols-[9rem_minmax(0,1fr)]"
+			>
+				<li class="contents">
+					<span class="ds-mono">waw</span>
+					<span class="ds-muted">{{ 'loads the config and your modules, in order' | tr }}</span>
+				</li>
+				<li class="contents">
+					<span class="ds-mono">waw-sem</span>
+					<span class="ds-muted">{{ 'adds Express, MongoDB, sessions, Socket.IO and CRUD' | tr }}</span>
+				</li>
+				<li class="contents">
+					<span class="ds-mono">waw-user</span>
+					<span class="ds-muted">{{ 'gives the API accounts and sign-in' | tr }}</span>
+				</li>
+			</ol>
+			<a class="ds-btn ds-btn-outline mt-6" routerLink="/docs">
+				{{ 'Read the docs' | tr }}
+			</a>
+		</div>
+		<app-code-block [code]="moduleExample" />
+	</div>
+</section>
+
+<!-- Layers -->
+<section aria-labelledby="layers-title">
+	<div class="container-x grid gap-8 py-12 lg:py-20">
+		<div>
+			<h2 id="layers-title" class="ds-section-title">
+				{{ 'Three layers, one direction' | tr }}
+			</h2>
+			<p class="ds-lead mt-4 max-w-[30ch]">
+				{{ 'Each layer builds on the one below it.' | tr }}
+			</p>
+		</div>
+		<ol class="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
+			<li class="ds-card">
+				<div class="grid gap-3 p-5 sm:p-6">
+					<code class="ds-mono ds-muted">waw-*</code>
+					<h3 class="text-base">{{ 'Framework packages' | tr }}</h3>
+					<p class="ds-supporting">
+						{{ 'The runtime, the server engine and feature modules.' | tr }}
+					</p>
+				</div>
+			</li>
+			<li class="ds-card">
+				<div class="grid gap-3 p-5 sm:p-6">
+					<code class="ds-mono ds-muted">waw-default</code>
+					<h3 class="text-base">{{ 'Constructors' | tr }}</h3>
+					<p class="ds-supporting">
+						{{ 'A starter repository for one kind of API.' | tr }}
+					</p>
+				</div>
+			</li>
+			<li class="ds-card">
+				<div class="grid gap-3 p-5 sm:p-6">
+					<code class="ds-mono ds-muted">server/&lt;module&gt;</code>
+					<h3 class="text-base">{{ 'Your API' | tr }}</h3>
+					<p class="ds-supporting">
+						{{ 'Your modules, config and data stay in your project.' | tr }}
+					</p>
+				</div>
+			</li>
+		</ol>
+	</div>
+</section>
+
+<!-- Packages -->
+<section class="border-y border-[var(--border)] bg-[var(--panel)]" aria-labelledby="packages-title">
+	<div class="container-x py-12 lg:py-20">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<h2 id="packages-title" class="ds-section-title">{{ 'Packages' | tr }}</h2>
+			<a class="ds-btn ds-btn-ghost" routerLink="/packages">
+				<span>{{ 'All packages' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<ul class="ds-card m-0 mt-8 list-none p-0">
+			@for (item of packages; track item.slug) {
+				@if (!$first) {
+					<li class="ds-divider" aria-hidden="true"></li>
+				}
+				<li>
+					<a
+						class="row-link ds-plain md:grid-cols-[11rem_minmax(0,1fr)_1.25rem]"
+						[routerLink]="['/packages', item.slug]"
+					>
+						<span class="ds-mono font-medium">{{ item.name }}</span>
+						<span class="ds-supporting">{{ item.summary | tr }}</span>
+						<app-icon
+							class="hidden text-[var(--muted-foreground)] md:inline-flex"
+							name="arrow-right"
+						/>
+					</a>
+				</li>
+			}
+		</ul>
+	</div>
+</section>
+
+<!-- APIs and constructors -->
+<section aria-labelledby="apis-title">
+	<div class="container-x py-12 lg:py-20">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<h2 id="apis-title" class="ds-section-title">{{ 'APIs and constructors' | tr }}</h2>
+			<a class="ds-btn ds-btn-ghost" routerLink="/apis">
+				<span>{{ 'All APIs' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<div class="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-2 lg:gap-8">
+			<ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-1">
+				@for (item of apis; track item.slug) {
+					<li class="ds-card">
+						<a class="tile-link ds-plain" [routerLink]="['/apis', item.slug]">
+							<span class="icon-tile"><app-icon [name]="item.icon" /></span>
+							<span class="text-base font-medium">{{ item.name }}</span>
+							<span class="ds-supporting">{{ item.tagline | tr }}</span>
+						</a>
+					</li>
+				}
+				@for (item of constructors; track item.slug) {
+					<li class="ds-card">
+						<a class="tile-link ds-plain" [routerLink]="['/constructors', item.slug]">
+							<span class="icon-tile"><app-icon [name]="item.icon" /></span>
+							<span class="text-base font-medium">{{ item.name | tr }}</span>
+							<span class="ds-supporting"
+								>{{ 'Constructor' | tr }}: {{ item.tagline | tr }}</span
+							>
+						</a>
+					</li>
+				}
+			</ul>
+			<div class="min-w-0">
+				<p class="ds-supporting mb-3">{{ 'Routes a CRUD module gets' | tr }}</p>
+				<app-code-block [code]="session" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Closing action -->
+<section class="border-t border-[var(--border)] bg-[var(--panel)]" aria-labelledby="start-title">
+	<div class="container-x flex flex-wrap items-center justify-between gap-6 py-12 lg:py-16">
+		<h2 id="start-title" class="ds-section-title">{{ 'Start with the docs' | tr }}</h2>
+		<div class="flex flex-wrap gap-3">
+			<a class="ds-btn ds-btn-primary ds-btn-lg" routerLink="/docs/build-an-api">{{
+				'Build an API' | tr
+			}}</a>
+			<a
+				class="ds-btn ds-btn-outline ds-btn-lg"
+				[href]="orgUrl"
+				rel="noopener"
+				target="_blank"
+				>{{ 'View on GitHub' | tr }}</a
+			>
+		</div>
+	</div>
+</section>
