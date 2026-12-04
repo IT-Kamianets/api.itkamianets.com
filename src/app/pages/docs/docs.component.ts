@@ -10,7 +10,7 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block.component
 import { DependencyGraphComponent } from '../../shared/dependency-graph/dependency-graph.component';
 import { RichPipe, TrPipe } from '../../shared/translate/tr.pipe';
 
-type DocsPage = 'overview' | 'start' | 'installation' | 'architecture' | 'security' | 'examples';
+type DocsPage = 'overview' | 'start' | 'installation' | 'architecture' | 'rules' | 'security' | 'examples';
 
 type DocBlock =
 	| { type: 'p'; text: string }
@@ -49,6 +49,7 @@ export class DocsComponent {
 		{ label: 'Build an API', path: '/docs/build-an-api' },
 		{ label: 'Installation', path: '/docs/installation' },
 		{ label: 'Architecture', path: '/docs/architecture' },
+		{ label: 'REST API rules', path: '/docs/rest-api' },
 		{ label: 'Security', path: '/docs/security' },
 		{ label: 'Examples', path: '/docs/examples' },
 	];

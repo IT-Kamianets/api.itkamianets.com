@@ -13,7 +13,8 @@ Also called API ITKP.
 - [Build an API](https://api.itkamianets.com/docs/build-an-api): clone the waw-default constructor under your API's name, configure config.json (secrets in server.json), add modules with `waw add <name>`, write collections and routes, send framework changes back as pull requests.
 - [Installation](https://api.itkamianets.com/docs/installation): Node.js 24 LTS, MongoDB, the waw CLI (`npm i -g @wawjs/cli`), how framework modules are installed per module.
 - [Architecture](https://api.itkamianets.com/docs/architecture): layers (runtime, core, modules, constructors, your API), how waw starts a project, what waw-sem adds, the generated CRUD routes and `waw.crud.config`.
-- [Security](https://api.itkamianets.com/docs/security): secrets in server.json, `waw.ensure` and `waw.role` on every route, server-side query scoping, sessions with weekly secret rotation.
+- [REST API rules](https://api.itkamianets.com/docs/rest-api): the contract every API ITKP back end follows on waw or NestJS: resource routes under /api/v1, camelCase JSON with `id`, cursor pagination, RFC 9457 errors, versioning, Firebase sign-in with short access and rotating refresh tokens, MongoDB rules, and what changes in waw.
+- [Security](https://api.itkamianets.com/docs/security): deny by default with a policy on every route, record-level checks in the query, field allowlists, schema validation of every input, no MongoDB operator injection, HTTPS, CORS allowlist, CSRF origin check, rate limits, secrets only in env or server.json, signed webhooks, release checklist.
 - [Examples](https://api.itkamianets.com/docs/examples): module.json, a collection, CRUD routes with rules and a custom route, from a real module.
 - [Development](https://api.itkamianets.com/development): the live backlog, with roadmaps, packages and the weekly plan; visitors vote and send requests.
 

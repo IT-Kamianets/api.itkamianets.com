@@ -18,6 +18,7 @@ const staticRoutes = [
 	'/docs/build-an-api',
 	'/docs/installation',
 	'/docs/architecture',
+	'/docs/rest-api',
 	'/docs/security',
 	'/docs/examples',
 	'/development',

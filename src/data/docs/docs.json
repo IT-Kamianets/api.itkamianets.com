@@ -29,9 +29,14 @@
 								"text": "the layers, how waw starts a project, and what the server engine adds."
 							},
 							{
+								"label": "REST API rules",
+								"path": "/docs/rest-api",
+								"text": "the contract every API follows, on waw or NestJS."
+							},
+							{
 								"label": "Security",
 								"path": "/docs/security",
-								"text": "secrets, roles, sessions and the rules every module follows."
+								"text": "access, input, secrets and the release checklist."
 							},
 							{
 								"label": "Examples",
@@ -83,7 +88,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "waw and its modules run production APIs today, such as it.webart.work. This site describes them as they are; packages still being written are marked in progress, and the NestJS constructor is planned. NestJS and other stacks will join as constructors, so an API built on any of them follows the same conventions."
+						"text": "API ITKP is a set of rules first: the REST API rules say how every API behaves, whatever runs it. waw and its modules run production APIs today, such as it.webart.work, and move to those rules one module at a time; the NestJS constructor will follow them from its first line, so a project can switch stacks and keep its clients."
 					}
 				]
 			},
@@ -300,21 +305,229 @@
 			}
 		]
 	},
-	"security": {
-		"title": "Security",
-		"lead": "The rules every waw API and module follows.",
+	"rules": {
+		"title": "REST API rules",
+		"lead": "One contract for every API ITKP back end, whatever it runs on.",
 		"sections": [
 			{
-				"title": "Principles",
+				"title": "Why one contract",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "API ITKP is a set of architecture rules, not one technology. **waw** is the reference implementation and **NestJS** is the second one, planned. Every API exposes the same routes, shapes, errors and sign-in, so an App ITKP front end works against either, and a project can switch stacks without its clients noticing."
+					},
+					{
+						"type": "p",
+						"text": "Priorities, in this order: secure, stable, then convenient. The rules describe the right pattern, not today's code; where waw differs, waw changes to match."
+					}
+				]
+			},
+			{
+				"title": "Resources and methods",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "GET    /api/v1/companies              list\nGET    /api/v1/companies/{id}         read one\nPOST   /api/v1/companies              create   201 + Location\nPATCH  /api/v1/companies/{id}         update   200\nDELETE /api/v1/companies/{id}         delete   204\nPOST   /api/v1/invoices/{id}/cancel   action that is not CRUD"
+					},
+					{
+						"type": "ul",
+						"items": [
+							"Resources are plural kebab-case nouns under `/api/v1`, nested one level at most: `/api/v1/companies/{companyId}/clients`.",
+							"`GET` never changes data, `PATCH` sends only the fields that change, and `PUT` is not used.",
+							"No verbs such as `/create` or `/fetch` in a path; an action under a resource only when it is more than a field change (cancel, publish, invite)."
+						]
+					}
+				]
+			},
+			{
+				"title": "Resource shape",
 				"blocks": [
 					{
 						"type": "ul",
 						"items": [
-							"**Secrets live in `server.json`**, which is never committed. Keys, tokens, signing keys and connection strings never go into `config.json`, the code or the logs.",
-							"**Every route says who may call it.** Custom routes use `waw.ensure` for signed-in users or `waw.role('admin')` for a role; generated CRUD routes take an `ensure` rule per action, and public reads say so explicitly with `waw.next`.",
-							"**Queries are scoped on the server.** A CRUD `query` decides which documents a request can reach, for example only the caller's company, never what the client sends.",
-							"**Sessions** are stored in MongoDB and their secrets rotate every week.",
-							"**Leaked secrets are rotated**, not just removed from the repository."
+							"JSON with camelCase fields; `id` is a string, and MongoDB's `_id` and `__v` never leave the API.",
+							"`createdAt` and `updatedAt` on every resource, ISO 8601 in UTC.",
+							"References are ids (`ownerId`); embedding is opt-in with `?expand=` on an allowlist.",
+							"Money is an integer in minor units with an ISO 4217 currency; empty values are `null`."
+						]
+					}
+				]
+			},
+			{
+				"title": "Lists",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "{ \"data\": [ { \"id\": \"...\" } ], \"page\": { \"limit\": 20, \"nextCursor\": \"eyJpZCI6...\", \"total\": null } }"
+					},
+					{
+						"type": "ul",
+						"items": [
+							"Cursor pagination: `?limit=20&cursor=...`, 20 by default, 100 at most. `total` only with `?count=true`.",
+							"Sorting with `?sort=-createdAt` and filtering with one parameter per field, both on an allowlist of indexed fields.",
+							"A list never returns more than the caller may see: the scope is applied on the server."
+						]
+					}
+				]
+			},
+			{
+				"title": "Errors",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "Every error is `application/problem+json` (RFC 9457) with the right HTTP status, never `200` with `false` or `null`. Clients translate the stable `code`, not the message."
+					},
+					{
+						"type": "code",
+						"code": "{\n  \"type\": \"https://api.itkamianets.com/errors/validation\",\n  \"title\": \"Validation failed\",\n  \"status\": 422,\n  \"requestId\": \"4f1c...\",\n  \"errors\": [ { \"field\": \"email\", \"code\": \"invalid_format\", \"message\": \"Must be an email address.\" } ]\n}"
+					},
+					{
+						"type": "ul",
+						"items": [
+							"`401` not signed in, `403` not allowed, `404` not found or not visible to the caller, `409` conflict, `422` validation, `429` rate limited with `Retry-After`.",
+							"`500` carries no stack trace or internal message, only the `requestId` to find it in the logs."
+						]
+					}
+				]
+			},
+			{
+				"title": "Versions, safety and documentation",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"`/api/v1` until a breaking change; a breaking change ships as `/api/v2` next to v1, which stays at least 6 months with `Deprecation` and `Sunset` headers.",
+							"Creates that cost money or send something accept an `Idempotency-Key`, so a retry never acts twice.",
+							"Records that several people edit return an `ETag`; `PATCH` with `If-Match` answers `412` when someone changed it first.",
+							"Each API publishes OpenAPI 3.1 at `/api/v1/openapi.json`, and tests check the routes against it.",
+							"Realtime events are `<resource>.created`, `.updated` and `.deleted` with the REST shape, sent only to rooms the user may see.",
+							"`GET /health` and `GET /ready` answer `200` or `503`, with no authentication and no details."
+						]
+					}
+				]
+			},
+			{
+				"title": "Sign-in",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"The client signs in with Google through Firebase and sends the ID token to `POST /api/v1/auth/firebase`; the API verifies signature, audience, issuer and expiry.",
+							"The API issues a 15-minute access token and a 30-day refresh token that rotates on every use; reusing an old one revokes the session.",
+							"Web clients get both as `HttpOnly` `Secure` cookies; Capacitor and Electron apps keep them in secure storage and send `Authorization: Bearer`."
+						]
+					}
+				]
+			},
+			{
+				"title": "Data in MongoDB",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"One collection per resource, with schema validation, `timestamps: true` and a `toJSON` that maps `_id` to `id`.",
+							"An index for every filter and sort the API offers; unique values get a unique index, and the `409` comes from it.",
+							"No array that grows without bound inside a document; it gets its own collection.",
+							"Changes that must land together use a transaction; data changes ship as numbered, idempotent migrations.",
+							"Only MongoDB is covered today; rules for SQL databases come later without changing the HTTP contract."
+						]
+					}
+				]
+			},
+			{
+				"title": "Module structure",
+				"blocks": [
+					{
+						"type": "code",
+						"code": "role         waw: server/<module>/          NestJS: src/modules/<module>/\nmodel        <module>.collection.js         <module>.schema.ts\nroutes       <module>.api.js                <module>.controller.ts\nlogic        <module>.service.js            <module>.service.ts\nvalidation   <module>.validation.js         <module>.dto.ts\naccess       <module>.policy.js             <module>.policy.ts"
+					},
+					{
+						"type": "p",
+						"text": "Routes validate input, call the service and shape the response; they hold no queries. A module reaches another module through its service, never its model."
+					}
+				]
+			},
+			{
+				"title": "What changes in waw",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "waw already gets much right: ordered modules, generated CRUD with access hooks, field allowlists for updates, session-secret rotation and rate-limited sign-in. These parts move to the contract, one module at a time, as each is next changed:"
+					},
+					{
+						"type": "ul",
+						"items": [
+							"`/api/<name>/create|get|fetch|update|unique|delete` become generated `/api/v1/<names>` resource routes from the same crud config.",
+							"Errors answered as `200` with `false` become problem details with real status codes.",
+							"`_id` becomes `id`, and lists get cursor pagination with a limit.",
+							"Required-field checks become a zod schema for every input.",
+							"The 30-day token becomes a short access token with a rotating refresh token.",
+							"`/status` becomes `/health` and `/ready`, and each API gets an OpenAPI document."
+						]
+					},
+					{
+						"type": "p",
+						"text": "Old routes stay as deprecated aliases only until the App ITKP templates and known clients use v1."
+					}
+				]
+			}
+		]
+	},
+	"security": {
+		"title": "Security",
+		"lead": "The security baseline every API ITKP back end meets, whatever it runs on.",
+		"sections": [
+			{
+				"title": "Access",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Deny by default.** Every route declares its policy: public, signed in, a role or ownership. A route without one fails the tests.",
+							"**Every record is checked.** Reads, updates and deletes check in the query itself that the caller may touch that record; otherwise the answer is `404`.",
+							"**Writable fields are an allowlist per role**, so nobody can set an owner, a role or an admin flag by sending it.",
+							"Roles are read fresh from the database (or a cache of at most a minute), not trusted from an old token."
+						]
+					}
+				]
+			},
+			{
+				"title": "Input",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Every body, query and path is validated** against a schema of allowed fields, types, lengths and ranges; unknown fields are rejected.",
+							"**No query injection:** request values never go into a MongoDB query as objects; keys starting with `$` or containing `.` are rejected.",
+							"Bodies are limited to 1 MB; files go through signed upload URLs with type and size limits and are never executed."
+						]
+					}
+				]
+			},
+			{
+				"title": "Transport and browsers",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"HTTPS only with HSTS and security headers; no `X-Powered-By`.",
+							"CORS from an allowlist of origins, credentials only for them, never `*` with credentials.",
+							"Cookie-authenticated requests that change data pass an `Origin` check (CSRF), with `SameSite=Lax` cookies.",
+							"Rate limits per IP, stricter on sign-in, password reset and anything that sends mail or costs money."
+						]
+					}
+				]
+			},
+			{
+				"title": "Secrets and data",
+				"blocks": [
+					{
+						"type": "ul",
+						"items": [
+							"**Secrets live only in environment variables or a gitignored `server.json`**, never in code, git, logs, responses or errors. Leaked secrets are rotated, not just deleted.",
+							"Outbound calls have timeouts; the API never fetches a URL a user supplied unless its host is allowlisted.",
+							"Incoming webhooks verify the sender's signature and are idempotent.",
+							"Personal data: collect only what the feature needs, never log it, delete it on request. Passwords, where needed, use Argon2id."
 						]
 					}
 				]
@@ -325,9 +538,9 @@
 					{
 						"type": "ul",
 						"items": [
-							"Check that every new route has an `ensure` rule and every CRUD query is scoped.",
-							"Check that no secret appears in the repository or in its history.",
-							"Keep Node.js and module dependencies on supported versions."
+							"Every new route has a policy and an integration test for success, `401`, `403`, `404` and invalid input.",
+							"No secret appears in the repository or its history.",
+							"`npm audit` shows no high or critical vulnerability, and Node.js and dependencies are on supported versions."
 						]
 					}
 				]

@@ -54,9 +54,13 @@
 			"title": "Архітектура",
 			"description": "Шари IT Kamianets API Framework: рантайм waw, CLI, серверний рушій waw-sem, модулі та ваш проєкт, і як виконується запит."
 		},
+		"/docs/rest-api": {
+			"title": "Правила REST API",
+			"description": "Єдиний REST-контракт API ITKP для waw і NestJS: ресурси, методи, формат даних, пагінація, помилки RFC 9457, версії, вхід і MongoDB."
+		},
 		"/docs/security": {
 			"title": "Безпека",
-			"description": "Принципи безпеки бекенд API на IT Kamianets API Framework: секрети, ролі, сесії, CRUD-обмеження та оновлення."
+			"description": "Безпека бекенд API на IT Kamianets API Framework: доступ за замовчуванням заборонено, перевірка кожного запису і вхідних даних, CORS, CSRF, ліміти, секрети та перелік перед випуском."
 		},
 		"/docs/examples": {
 			"title": "Приклади",

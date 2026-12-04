@@ -69,6 +69,7 @@ export const routes: Routes = [
 		{ path: 'docs/build-an-api', page: 'start' },
 		{ path: 'docs/installation', page: 'installation' },
 		{ path: 'docs/architecture', page: 'architecture' },
+		{ path: 'docs/rest-api', page: 'rules' },
 		{ path: 'docs/security', page: 'security' },
 		{ path: 'docs/examples', page: 'examples' },
 	].map(({ path, page }) => ({
